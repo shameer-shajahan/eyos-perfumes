@@ -7,7 +7,7 @@ import { Wordmark } from './wordmark';
 @Component({
   selector: 'app-footer',
   imports: [RouterLink, LiquidEdge, Wordmark],
-  template: `<footer class="gut relative overflow-hidden bg-brand pb-8 pt-56 text-[#f6e6d2]">
+  template: `<footer class="gut relative overflow-hidden bg-brand pb-8 pt-56 flat:pt-36 text-[#f6e6d2]">
     <app-liquid-edge [color]="edge" />
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <p class="note max-w-[16ch] text-4xl md:text-5xl">Experience your own scent.</p>

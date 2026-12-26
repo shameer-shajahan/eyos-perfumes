@@ -7,7 +7,7 @@ import { MotionService } from '../../core/motion.service';
 @Component({
   selector: 'app-arc',
   imports: [NgTemplateOutlet],
-  host: { class: 'relative block h-[calc(500px+max(200px,20vw))] w-full select-none overflow-hidden cursor-grab active:cursor-grabbing [touch-action:pan-y]', tabindex: '0', role: 'group', '[attr.aria-label]': 'label()' },
+  host: { class: 'relative block flat:[zoom:.72] max-[359px]:[zoom:.86] h-[calc(500px+max(200px,20vw))] w-full select-none overflow-hidden cursor-grab active:cursor-grabbing [touch-action:pan-y]', tabindex: '0', role: 'group', '[attr.aria-label]': 'label()' },
   template: `<div class="pointer-events-none absolute inset-0 [perspective:1100px] [transform-style:preserve-3d]">
       @for (i of slots(); track i) { <div class="arc-card pointer-events-auto absolute left-1/2 top-[300px] will-change-transform" [attr.aria-hidden]="i >= count() ? 'true' : null"><ng-container [ngTemplateOutlet]="tpl()!" [ngTemplateOutletContext]="{ $implicit: i % count() }" /></div> }
     </div>

@@ -7,5 +7,16 @@
 li.note { transition: transform .7s cubic-bezier(.2,1.3,.4,1), opacity .45s, filter .5s; transition-delay: calc(var(--k, 0) * 80ms); } li.note img { transition: transform .8s cubic-bezier(.2,1.5,.4,1); }
 .gone li.note { opacity: 0; filter: blur(7px); transform: translateY(34px) skewY(5deg); } .now li.note { color: var(--accent); } .now li.note img { transform: scale(1.14) rotate(-8deg); }
 .gone { opacity: 0; transform: translateY(40px); filter: blur(8px); }
-@media (max-width: 899px) { .first { font-size: 15vw; } .last { font-size: 14vw; } .passed { opacity: 0; transform: translateY(-40px); } }
-@media (max-width: 899px) { .s0 { left: 4%; bottom: auto; top: 40%; } .s1 { left: auto; right: 4%; bottom: auto; top: 41%; } .s2 { display: none; } .s3 { left: auto; right: 6%; top: 21%; } .s4 { left: 6%; top: 22%; } }
+.glass { width: var(--g); height: var(--g); --g: min(84vh, 50vw); }
+@media (max-aspect-ratio: 11/10), (max-width: 899px) and (min-height: 501px) {
+  .first { font-size: min(15vw, 8rem); } .last { font-size: min(14vw, 7.4rem); } .passed { opacity: 0; transform: translateY(-40px); }
+  .s0 { left: 4%; bottom: auto; top: 40%; } .s1 { left: auto; right: 4%; bottom: auto; top: 41%; } .s2 { display: none; } .s3 { left: auto; right: 6%; top: 21%; } .s4 { left: 6%; top: 22%; }
+  /* the round glass takes the height the list of notes leaves free */
+  .glass { --free: calc(100svh - max(12svh, 5rem) - 5.6rem - 3 * clamp(2.6rem, 7vh, 4.2rem)); --g: min(100vw, var(--free)); top: calc(.4rem + var(--free) / 2); }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) { .name { display: flex; justify-content: center; align-items: baseline; gap: .6rem; } .first { font-size: 13vw; } .last { font-size: 12.2vw; } .s0, .s1 { top: 27%; } .s3, .s4 { top: 15%; } }
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  .first { font-size: clamp(2.6rem, 17svh, 4.4rem); } .last { font-size: clamp(2.4rem, 16svh, 4.1rem); } .passed { opacity: 0; transform: translateY(-40px); }
+  .still { width: 11vw; } .s1 { left: 54%; } .s3 { left: 56%; } .s3, .s4 { width: 6vw; }
+  .glass { --g: min(88svh, 44vw); left: 27%; top: 50%; }
+}

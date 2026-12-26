@@ -18,6 +18,8 @@ export class CartService {
 
   constructor() {
     this.lines$.subscribe((l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* private mode */ } });
+    // the "added" message would cover the checkout button of the open bag
+    this.open$.subscribe((o) => { if (o) this.snack.dismiss(); });
     addEventListener('storage', (e) => { if (e.key === KEY) this.lines$.next(this.load()); });
   }
   add(p: Perfume, qty = 1) {
