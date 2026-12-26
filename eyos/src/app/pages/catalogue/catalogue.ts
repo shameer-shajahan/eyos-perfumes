@@ -17,11 +17,12 @@ import { Melt } from '../../shared/liquid/liquid-reveal';
   imports: [AsyncPipe, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, RouterLink, Bottle, Footer, Melt, LucidePlus, LucideSearch],
   template: `
   <section class="gut min-h-screen bg-gradient-to-b from-paper to-white pb-28 pt-28">
-    <h1 appMelt><span class="big text-[clamp(3.6rem,10vw,10rem)]">All </span><span class="ital text-[clamp(3.6rem,10vw,10rem)]">perfumes</span></h1>
+    <h1 appMelt><span class="big text-[clamp(min(3.6rem,15.5vw),10vw,10rem)]">All </span><span class="ital text-[clamp(min(3.6rem,15.5vw),10vw,10rem)]">perfumes</span></h1>
     <form [formGroup]="form" class="mt-8 flex flex-wrap items-center gap-3" role="search" (submit)="$event.preventDefault()">
       <div class="flex flex-wrap gap-2" role="group" aria-label="Kind of scent">@for (m of moods; track m) { <button type="button" class="btn" [class.solid]="form.value.mood === m" [attr.aria-pressed]="form.value.mood === m" (click)="form.controls.mood.setValue(m)">{{ m }}</button> }</div>
-      <label class="ml-auto flex h-12 min-w-0 items-center gap-2 rounded-full border-[1.5px] border-deep/35 bg-white px-4 max-[760px]:ml-0 max-[760px]:w-full"><svg lucideSearch [size]="17"></svg><span class="sr-only">Search by name or note</span><input type="search" formControlName="q" placeholder="Name or note" class="w-full min-w-0 bg-transparent outline-none min-[760px]:w-44"></label>
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-52 max-[760px]:w-full"><mat-label>Sort by</mat-label><mat-select formControlName="sort"><mat-option value="no">Collection order</mat-option><mat-option value="low">Price, low to high</mat-option><mat-option value="high">Price, high to low</mat-option><mat-option value="name">Name, A to Z</mat-option></mat-select></mat-form-field>
+      <div class="ml-auto flex items-center gap-3 max-[760px]:ml-0 max-[760px]:w-full max-[520px]:flex-col">
+      <label class="flex h-12 min-w-0 items-center gap-2 rounded-full border-[1.5px] border-deep/35 bg-white px-4 max-[760px]:flex-1 max-[520px]:w-full max-[520px]:flex-none"><svg lucideSearch [size]="17"></svg><span class="sr-only">Search by name or note</span><input type="search" formControlName="q" placeholder="Name or note" class="w-full min-w-0 bg-transparent outline-none min-[760px]:w-44"></label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-52 max-[520px]:w-full"><mat-label>Sort by</mat-label><mat-select formControlName="sort"><mat-option value="no">Collection order</mat-option><mat-option value="low">Price, low to high</mat-option><mat-option value="high">Price, high to low</mat-option><mat-option value="name">Name, A to Z</mat-option></mat-select></mat-form-field></div>
     </form>
     @if (list$ | async; as list) {
       <p class="mt-6 text-ink/75" aria-live="polite">{{ list.length }} {{ list.length === 1 ? 'perfume' : 'perfumes' }}</p>
@@ -29,9 +30,9 @@ import { Melt } from '../../shared/liquid/liquid-reveal';
         @for (p of list; track p.slug) {
           <li class="card relative" (pointerenter)="hover($event, b)">
             <a [routerLink]="['/perfume', p.slug]" class="group block">
-              <div class="relative grid h-[430px] place-items-center rounded-3xl transition-[border-radius] duration-700 group-hover:rounded-[64px]" [style.background]="'linear-gradient(' + p.paper + ',' + p.paper2 + ')'">
+              <div class="relative grid h-[430px] flat:h-[300px] place-items-center rounded-3xl transition-[border-radius] duration-700 group-hover:rounded-[64px]" [style.background]="'linear-gradient(' + p.paper + ',' + p.paper2 + ')'">
                 @for (n of pics(p); track n; let k = $index) { <img [src]="n" alt="" loading="lazy" class="bit b{{ k }}"> }
-                <app-bottle #b [p]="p" class="h-[300px]" />
+                <app-bottle #b [p]="p" class="h-[300px] flat:h-[220px]" />
               </div>
               <div class="mt-4 flex items-baseline justify-between gap-3"><h2 class="text-3xl"><span class="font-display uppercase" [style.color]="p.deep">{{ p.first }}</span>&ngsp;<span class="note !font-semibold" [style.color]="p.accent">{{ p.last }}</span></h2><strong class="text-lg">AED {{ p.price }}</strong></div>
               <p class="mt-1 text-ink/75">{{ p.family }}, {{ p.size }}</p>

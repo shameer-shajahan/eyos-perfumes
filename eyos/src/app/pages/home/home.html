@@ -16,15 +16,15 @@
 
   <div #copy class="gut copy" [attr.aria-live]="playing() ? 'off' : 'polite'">
     <div class="panel">
-      <h1 class="melt max-[899px]:flex max-[899px]:items-baseline max-[899px]:gap-3"><span class="big first block">{{ p().first }}&ngsp;</span><span class="ital last block pl-[.06em]">{{ p().last }}</span></h1>
-      <p class="note melt mt-5 max-w-[15ch] text-[clamp(1.35rem,2vw,2rem)] leading-[1.12] max-[899px]:mt-2 max-[899px]:max-w-none">{{ p().tagline }}</p>
-      <p class="melt mt-3 max-w-[30ch] leading-relaxed text-ink/80 max-[899px]:mt-1 max-[899px]:max-w-none max-[899px]:text-sm">{{ p().intro }}</p>
-      <div class="melt mt-6 flex flex-wrap items-center gap-2 max-[899px]:mt-4"><button class="btn solid" (click)="cart.add(p())">Add to bag, AED {{ p().price }}</button><a class="btn" [routerLink]="['/perfume', p().slug]">Details</a></div>
+      <h1 class="melt stack:flex stack:items-baseline stack:gap-3"><span class="big first block">{{ p().first }}&ngsp;</span><span class="ital last block pl-[.06em]">{{ p().last }}</span></h1>
+      <p class="note melt mt-5 max-w-[15ch] text-[clamp(1.35rem,2vw,2rem)] flat:mt-2 flat:text-[clamp(.92rem,2.6vw,1.15rem)] leading-[1.12] stack:mt-2 stack:max-w-none">{{ p().tagline }}</p>
+      <p class="melt mt-3 max-w-[30ch] leading-relaxed text-ink/80 stack:mt-1 stack:max-w-none stack:text-sm intro">{{ p().intro }}</p>
+      <div class="buy melt mt-6 flex flex-wrap items-center gap-2 stack:mt-4 flat:mt-3"><button class="btn solid" (click)="cart.add(p())">Add to bag, AED {{ p().price }}</button><a class="btn" [routerLink]="['/perfume', p().slug]">Details</a></div>
     </div>
-    <dl class="text-right max-[899px]:hidden">
+    <dl class="text-right stack:hidden">
       @for (g of groups(); track g.t) {
-        <div class="melt mb-6 last:mb-0"><dt class="label ml-auto w-[min(15rem,18vw)] border-b border-deep/35 pb-2">{{ g.t }} notes</dt>
-        @for (n of g.n; track n.name) { <dd class="note text-[clamp(1.3rem,min(1.8vw,3.3vh),1.95rem)] leading-[1.24]">{{ n.name }}</dd> }</div>
+        <div class="melt mb-6 last:mb-0 flat:mb-2"><dt class="label ml-auto w-[min(15rem,18vw)] border-b border-deep/35 pb-2 flat:pb-0.5">{{ g.t }} notes</dt>
+        @for (n of g.n; track n.name) { <dd class="note text-[clamp(1.3rem,min(1.8vw,3.3vh),1.95rem)] leading-[1.24] flat:text-[clamp(.85rem,4.4svh,1.05rem)] flat:leading-[1.2]">{{ n.name }}</dd> }</div>
       }
     </dl>
   </div>
@@ -42,20 +42,20 @@
   <div class="sticky top-0 h-[100svh] overflow-hidden">
     <app-bowl class="orbit" [stage]="stage()" [names]="ringNames()" />
     <div #dock class="dock-b"></div>
-    <h2 appMelt class="gut absolute left-0 top-[13vh] max-[899px]:top-[88px]"><span class="big block text-[clamp(2.2rem,4.4vw,5rem)] max-[899px]:inline">Three movements, </span><span class="ital block text-[clamp(2.2rem,4.4vw,5rem)] max-[899px]:inline">one scent.</span></h2>
+    <h2 appMelt class="title gut absolute left-0 top-[13vh] stack:top-[84px]"><span class="big block text-[clamp(2.2rem,4.4vw,5rem)] stack:inline stack:text-[clamp(1.4rem,7.3vw,3.6rem)] flat:inline flat:text-[clamp(1.2rem,3.2vw,1.9rem)]">Three movements, </span><span class="ital block text-[clamp(2.2rem,4.4vw,5rem)] stack:inline stack:text-[clamp(1.4rem,7.3vw,3.6rem)] flat:inline flat:text-[clamp(1.2rem,3.2vw,1.9rem)]">one scent.</span></h2>
     <div class="groups gut">
       @for (g of groups(); track g.t; let i = $index) {
         <div class="group g{{ i }}" [class.dim]="stage() <= i" [class.now]="stage() === i + 1">
           <h3 class="label border-b border-deep/30 pb-2">{{ g.t }} notes</h3>
           <ul class="mt-2">@for (n of g.n; track n.name; let k = $index) { <li class="note" [style.--k]="k"><span>{{ n.name }}</span><i class="dock" [attr.data-n]="n.name" [class.none]="!img(n.name)"></i></li> }</ul>
-          <p class="mt-2 text-sm text-ink/75 max-[899px]:hidden">{{ g.when }}</p>
+          <p class="mt-2 text-sm text-ink/75 stack:hidden">{{ g.when }}</p>
         </div>
       }
     </div>
   </div>
 </section>
 
-<section class="relative bg-white pt-28" id="collection">
+<section class="relative bg-white pt-28 flat:pt-14" id="collection">
   <div class="gut flex flex-wrap items-end justify-between gap-4"><h2 appMelt><span class="big text-[clamp(3.6rem,9vw,9rem)]">Five </span><span class="ital text-[clamp(3.6rem,9vw,9rem)]">bottles</span></h2><a routerLink="/perfumes" class="btn mb-4">Open the catalogue <svg lucideArrowRight [size]="17"></svg></a></div>
   <app-arc [count]="perfumes.length" label="Perfume collection, use arrow keys" text="Leave a lasting impression  ✦  Eau de Parfum  ✦  Experience your own scent">
     <ng-template let-k><app-scent-card [p]="perfumes[k]" /></ng-template>
@@ -75,17 +75,17 @@
 
 <app-mix-lab />
 
-<section class="gut relative overflow-hidden bg-paper pb-16 pt-56" id="contact">
+<section class="gut relative overflow-hidden bg-paper pb-16 pt-56 flat:pt-36" id="contact">
   <app-liquid-edge color="#fff" />
-  <h2 appMelt class="text-center"><span class="big text-[clamp(3.6rem,10vw,10rem)]">Come </span><span class="ital text-[clamp(3.6rem,10vw,10rem)]">smell it</span></h2>
-  <div class="mt-10 grid items-end gap-8 lg:grid-cols-[1fr_auto_1fr]">
+  <h2 appMelt class="text-center"><span class="big text-[clamp(min(3.6rem,15.5vw),10vw,10rem)]">Come </span><span class="ital text-[clamp(min(3.6rem,15.5vw),10vw,10rem)]">smell it</span></h2>
+  <div class="mt-10 grid items-end gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr]">
     @for (s of shops; track s.tel; let k = $index) {
       <address class="not-italic" [class.lg:order-3]="k === 1" [class.lg:text-right]="k === 1">
-        <h3 class="note text-5xl text-deep">{{ s.name }}</h3><p class="mt-1 text-lg">{{ s.city }}</p>
+        <h3 class="note text-5xl text-deep sm:text-4xl 2xl:text-5xl">{{ s.name }}</h3><p class="mt-1 text-lg">{{ s.city }}</p>
         <div class="mt-5 flex flex-wrap gap-2" [class.lg:justify-end]="k === 1"><a class="btn solid" [href]="'tel:' + s.tel"><svg lucidePhone [size]="17"></svg> {{ s.phone }}</a><button class="btn icon" [attr.aria-label]="'Copy ' + s.phone" (click)="copyTel(s.phone)"><svg lucideCopy [size]="17"></svg></button></div>
       </address>
     }
-    <div class="flex items-end justify-center gap-[1.2vw] max-lg:order-first lg:order-2">@for (q of perfumes; track q.slug) { <a [routerLink]="['/perfume', q.slug]" class="block transition-transform duration-700 hover:-translate-y-3"><img [src]="bottle(q)" [alt]="q.alt" class="h-[min(38vh,27vw)] lg:h-[min(38vh,17vw)] w-auto" loading="lazy"></a> }</div>
+    <div class="flex items-end justify-center gap-[1.2vw] max-lg:order-first sm:max-lg:col-span-2 lg:order-2">@for (q of perfumes; track q.slug) { <a [routerLink]="['/perfume', q.slug]" class="block transition-transform duration-700 hover:-translate-y-3"><img [src]="bottle(q)" [alt]="q.alt" class="h-[min(38vh,27vw)] lg:h-[min(38vh,11.6vw)] xl:h-[min(38vh,15vw)] 2xl:h-[min(38vh,17vw)] w-auto" loading="lazy"></a> }</div>
   </div>
   <p class="mt-12 text-center"><a [href]="ig" target="_blank" rel="noopener" class="wet text-deep">See more on Instagram</a></p>
 </section>

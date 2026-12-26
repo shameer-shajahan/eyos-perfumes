@@ -38,9 +38,9 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
   <section class="sticky top-0 h-[100svh] overflow-hidden" aria-label="Make your own scent">
     <div class="gut lab">
       <div class="lab-text">
-        <h2><span class="big block text-[clamp(2.6rem,min(6vw,12vh),6.6rem)] max-[899px]:inline">Make </span><span class="ital block text-[clamp(2.6rem,min(6vw,12vh),6.6rem)] max-[899px]:inline">your own</span></h2>
-        <div class="relative mt-6 h-28 max-[899px]:mt-1 max-[899px]:h-12">@for (s of steps; track s.t; let i = $index) {
-          <div class="absolute inset-0 transition-all duration-500" [class.opacity-0]="step() !== i" [class.translate-y-3]="step() < i" [class.-translate-y-3]="step() > i"><p class="note text-2xl leading-tight max-[899px]:text-xl">{{ s.t }}</p><p class="mt-1 max-w-[30ch] text-ink/80 max-[899px]:hidden">{{ s.d }}</p></div> }</div>
+        <h2><span class="big block text-[clamp(2.6rem,min(6vw,12vh),6.6rem)] flat:text-[clamp(1.7rem,5vw,2.8rem)] stack:inline">Make </span><span class="ital block text-[clamp(2.6rem,min(6vw,12vh),6.6rem)] flat:text-[clamp(1.7rem,5vw,2.8rem)] stack:inline">your own</span></h2>
+        <div class="relative mt-6 h-28 stack:mt-1 stack:h-12 flat:mt-2 flat:h-14">@for (s of steps; track s.t; let i = $index) {
+          <div class="absolute inset-0 transition-all duration-500" [class.opacity-0]="step() !== i" [class.translate-y-3]="step() < i" [class.-translate-y-3]="step() > i"><p class="note text-2xl leading-tight stack:text-xl">{{ s.t }}</p><p class="mt-1 max-w-[30ch] text-ink/80 stack:hidden flat:hidden">{{ s.d }}</p></div> }</div>
       </div>
 
       <div class="stage">
@@ -48,9 +48,9 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
       </div>
 
       <div class="lab-pick">
-        @for (r of rows; track r.t; let i = $index) { <app-note-slider class="mb-4 max-[899px]:mb-1" [items]="r.n" [label]="r.t" [index]="sel()[i]" (indexChange)="choose(i, $event)" (touched)="auto = false" /> }
-        <p class="note text-xl leading-snug max-[899px]:hidden" aria-live="polite">{{ recipe() }}</p>
-        <div class="mt-4 flex flex-wrap gap-2 max-[899px]:mt-2"><a class="btn solid" [href]="'tel:' + shop.tel"><svg lucidePhone [size]="17"></svg> Ask the shop</a><button class="btn" (click)="copy()"><svg lucideCopy [size]="17"></svg> Copy</button></div>
+        @for (r of rows; track r.t; let i = $index) { <app-note-slider class="mb-4 stack:mb-1 flat:mb-0" [items]="r.n" [label]="r.t" [index]="sel()[i]" (indexChange)="choose(i, $event)" (touched)="auto = false" /> }
+        <p class="note text-xl leading-snug stack:hidden flat:hidden [@media(max-height:660px)]:hidden" aria-live="polite">{{ recipe() }}</p>
+        <div class="mt-4 flex flex-wrap gap-2 stack:mt-2 flat:mt-1 flat:flex-nowrap"><a class="btn solid" [href]="'tel:' + shop.tel"><svg lucidePhone [size]="17"></svg> Ask the shop</a><button class="btn" (click)="copy()"><svg lucideCopy [size]="17"></svg> Copy</button></div>
       </div>
     </div>
   </section>`,
@@ -61,9 +61,20 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
     /* the drawing has no frame: its edges fade into the page */
     .reel canvas { width: 100%; height: 100%; display: block; -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 92%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 92%, transparent); mask-composite: intersect; }
     .lab-pick { padding-right: 1rem; }
-    @media (max-width: 899px) {
-      .lab { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: .5rem; padding-block: 5rem .9rem; }
+    @media (max-aspect-ratio: 11/10) {
+      .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; padding-block: 5rem .9rem; }
       .stage { min-height: 0; height: 100%; justify-content: center; gap: .8rem; } .reel { height: 100%; } .lab-pick { padding: 0; min-width: 0; }
+    }
+    /* short portrait phones: the film stands beside the heading, so it keeps its size */
+    @media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+      .lab { grid-template: "text film" minmax(0, 1fr) "pick pick" auto / minmax(0, 1fr) auto; padding-block: 4.6rem .7rem; }
+      .lab-text { grid-area: text; align-self: center; } .lab-text h2 span { display: block; } .stage { grid-area: film; } .lab-pick { grid-area: pick; }
+    }
+    @media (max-width: 374px) { .lab-pick .btn { padding-inline: 1.05rem; } }
+    /* a phone held sideways, or a small landscape window */
+    @media (min-aspect-ratio: 11/10) and (max-height: 500px), (min-aspect-ratio: 11/10) and (max-width: 899px) {
+      .lab { grid-template-columns: 1fr auto minmax(230px, 1.25fr); gap: 2vw; padding-block: .5rem; } .reel { height: min(90svh, 46vw); } .lab-pick { padding: 0; min-width: 0; }
+      .lab-pick .btn { min-height: 44px; padding-inline: .85rem; font-size: .82rem; }
     }`,
 })
 export class MixLab {

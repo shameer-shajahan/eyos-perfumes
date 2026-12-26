@@ -5,6 +5,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { LucideArrowLeft, LucideArrowRight, LucideCopy, LucidePause, LucidePhone, LucidePlay } from '@lucide/angular';
 import gsap from 'gsap';
 import { CartService } from '../../core/cart.service';
+import { FLAT, STACK } from '../../core/layout';
 import { LiquidService } from '../../core/liquid.service';
 import { MotionService } from '../../core/motion.service';
 import { ThemeService } from '../../core/theme.service';
@@ -119,7 +120,7 @@ export class Home {
 
   /** The bottle and ingredients slide from their place in the banner to their place in the composition, then stay attached to it. */
   private travel(t: number, dt: number) {
-    const tr = this.trav().nativeElement, c = this.comp().nativeElement.getBoundingClientRect(), H = innerHeight, small = innerWidth < 900, on = c.bottom > -60;
+    const tr = this.trav().nativeElement, c = this.comp().nativeElement.getBoundingClientRect(), H = innerHeight, small = STACK.matches || FLAT.matches, on = c.bottom > -60;
     tr.style.visibility = on ? '' : 'hidden'; if (!on) return;
     const k = this.ptr, s = this.drag; k.sx += (k.x - k.sx) * dt * 3; k.sy += (k.y - k.sy) * dt * 3; s.s += (s.d - s.s) * Math.min(1, dt * 14);
     const raw = clamp(1 - c.top / H), q = ease(clamp((raw - 0.04) / 0.92)), a = this.slot().nativeElement.getBoundingClientRect(), b = this.dock().nativeElement.getBoundingClientRect();

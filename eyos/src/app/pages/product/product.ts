@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { LucideMinus, LucidePlus } from '@lucide/angular';
 import { CartService } from '../../core/cart.service';
+import { FLAT, STACK } from '../../core/layout';
 import { MotionService } from '../../core/motion.service';
 import { ThemeService } from '../../core/theme.service';
 import { PERFUMES, bySlug, imgOf, nameOf, notesOf, viewsOf } from '../../data/perfumes';
@@ -56,11 +57,13 @@ export class Product {
     const prog = (e: ElementRef<HTMLElement>) => { const r = e.nativeElement.getBoundingClientRect(); return { in: clamp(1 - r.top / H), p: clamp(-r.top / Math.max(1, r.height - H)), r }; };
     const h = this.hero().nativeElement.getBoundingClientRect(); if (h.top < -H * 16) return;
     const out = ease(clamp(-h.top / (H * 0.75))), st = prog(this.story()), tu = prog(this.tunnel()), co = prog(this.comp());
-    const tIn = ease(tu.in), cIn = ease(co.in), small = W < 900, f = this.frameEl().nativeElement, dia = small ? W * 0.72 : H * 0.56;
+    const tIn = ease(tu.in), cIn = ease(co.in), small = STACK.matches, f = this.frameEl().nativeElement;
+    // measured, so the bottle always fits: the room above the name (portrait), and the round glass in the composition
+    const box = f.parentElement!, S = box.clientHeight, g = this.root.querySelector<HTMLElement>('.glass')!, room = small ? Math.max(110, this.hero().nativeElement.querySelector('h1')!.getBoundingClientRect().top - h.top - 98) : 0;
     // tall print -> drifts beside the story -> small card in the tunnel -> round, inside the ring of notes
     const step = (hero: number, story: number, tun: number, comp: number) => mix(mix(mix(hero, story, out), tun, tIn), comp, cIn);
-    const hh = step(small ? H * 0.38 : H * 0.66, small ? H * 0.4 : H * 0.6, small ? H * 0.3 : H * 0.48, dia);
-    const x = small ? 0 : Math.sin(st.p * Math.PI * 2) * W * 0.03 * (1 - tIn), y = small ? step(-H * 0.18, -H * 0.12, 0, -H * 0.16) : step(H * 0.03, 0, 0, H * 0.02);
+    const hh = step(small ? Math.min(S * 0.42, room) : Math.min(S * (FLAT.matches ? 0.74 : 0.66), W * 0.48), small ? S * 0.4 : Math.min(S * 0.6, W * 0.42), small ? S * 0.3 : Math.min(S * 0.48, W * 0.36), g.offsetHeight * 0.667);
+    const x = mix(small ? 0 : Math.sin(st.p * Math.PI * 2) * W * 0.03 * (1 - tIn), g.offsetLeft - W / 2, cIn), y = step(small ? 88 + room / 2 - S / 2 : S * (FLAT.matches ? 0.06 : 0.03), small ? -S * 0.12 : 0, 0, g.offsetTop - S / 2);
     const rot = Math.sin(st.p * Math.PI * 2) * 3 * (1 - tIn) + Math.sin(tu.p * Math.PI * 3) * 7 * tIn * (1 - cIn) + Math.sin(t * 11) * this.kick * 4, v = this.motion.velocity;
     this.kick *= Math.exp(-2.6 * dt); f.style.height = hh + 'px';
     f.style.transform = `translate3d(${x}px,${y - hh / 2 + Math.sin(t * 1.1) * 5}px,0) rotate(${rot + clamp(v * 0.06, -5, 5)}deg)`;
@@ -72,7 +75,7 @@ export class Product {
     });
     if (tu.r.top < H && tu.r.bottom > 0) {
       const z = tu.p * 5200;
-      this.root.querySelectorAll<HTMLElement>('.fly').forEach((w, i) => { const d = i * 480 - 100 - z + 1100, vis = d > -600 && d < 3600, k = 900 / (900 + d); /* flat scaling, at most 3x: real 3D made layers too big to draw in time */ w.style.visibility = vis ? 'visible' : 'hidden'; if (vis) { w.style.transform = `translate(-50%,-50%) translate(${+w.dataset['x']! * k}vw,${+w.dataset['y']! * k}vh) scale(${k}) rotate(${w.dataset['r']}deg) skewX(${-this.motion.velocity * 0.12}deg)`; w.style.opacity = String(clamp((3600 - d) / 1500) * clamp((d + 600) / 300)); } });
+      this.root.querySelectorAll<HTMLElement>('.fly').forEach((w, i) => { const d = i * 480 - 100 - z + 1100, vis = d > -600 && d < 3600, k = 900 / (900 + d); /* flat scaling, at most 3x: real 3D made layers too big to draw in time */ w.style.visibility = vis ? 'visible' : 'hidden'; if (vis) { w.style.transform = `translate(-50%,-50%) translate(${+w.dataset['x']! * k * (small ? 0.5 : 1)}vw,${+w.dataset['y']! * k}vh) scale(${k}) rotate(${w.dataset['r']}deg) skewX(${-this.motion.velocity * 0.12}deg)`; w.style.opacity = String(clamp((3600 - d) / 1500) * clamp((d + 600) / 300)); } });
       this.root.querySelectorAll<SVGElement>('.hoop').forEach((c, i) => { const k = (i / 9 + tu.p * 2.4 + t * 0.012) % 1; c.setAttribute('r', String(20 + k * k * 900)); c.setAttribute('stroke-width', String(0.6 + k * 26)); c.setAttribute('opacity', String((1 - k) * 0.3 * clamp(k * 5))); });
       const s = String(Math.round(tu.p * 100)).padStart(3, '0'); if (s !== this.pct()) this.pct.set(s);
     }

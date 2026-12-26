@@ -4,6 +4,10 @@
 @import "@fontsource-variable/manrope";
 @import "tailwindcss";
 
+/* full-screen scenes: `stack` is one column (portrait), `flat` is a phone held sideways, or a small landscape window. Same queries as core/layout.ts */
+@custom-variant stack { @media (max-aspect-ratio: 11/10) { @slot; } }
+@custom-variant flat { @media (min-aspect-ratio: 11/10) and (max-height: 500px), (min-aspect-ratio: 11/10) and (max-width: 899px) { @slot; } }
+
 @theme inline {
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-serif: "Fraunces Variable", Georgia, serif;

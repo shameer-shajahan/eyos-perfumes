@@ -1,73 +1,73 @@
 <div class="relative">
   <!-- the bottle holds the middle of the screen for the whole story -->
-  <div class="pointer-events-none absolute inset-0 z-20"><div class="sticky top-0 h-screen overflow-hidden"><div #frame class="frame"><app-bottle class="h-full" [p]="p()" [eager]="true" /></div></div></div>
+  <div class="pointer-events-none absolute inset-0 z-20"><div class="sticky top-0 h-[100svh] overflow-hidden"><div #frame class="frame"><app-bottle class="h-full" [p]="p()" [eager]="true" /></div></div></div>
 
-  <section #hero class="wall relative min-h-screen overflow-hidden">
+  <section #hero class="wall relative min-h-[100svh] overflow-hidden">
     @for (n of pics(); track n; let k = $index) { <img [src]="n" alt="" class="still s{{ k }}"> }
-    <button class="absolute left-1/2 top-1/2 z-30 h-[62vh] w-[24vw] -translate-x-1/2 -translate-y-1/2 rounded-3xl max-[899px]:top-[32%] max-[899px]:h-[38vh] max-[899px]:w-[52vw]" aria-label="Spray the bottle" (click)="press()"></button>
-    <div class="gut relative grid min-h-screen grid-cols-[1fr_auto] items-center gap-6 pb-10 pt-24 max-[899px]:grid-cols-1 max-[899px]:content-end max-[899px]:pb-6 max-[899px]:pt-24">
+    <button class="absolute left-1/2 top-1/2 z-30 h-[62vh] w-[24vw] -translate-x-1/2 -translate-y-1/2 rounded-3xl stack:top-[31%] stack:h-[36svh] stack:w-[52vw]" aria-label="Spray the bottle" (click)="press()"></button>
+    <div class="gut relative grid min-h-[100svh] flat:pb-3 flat:pt-16 grid-cols-[1fr_auto] items-center gap-6 pb-10 pt-24 stack:grid-cols-1 stack:content-end stack:pb-6 stack:pt-24">
       <div>
-        <h1 appMelt class="max-[899px]:text-center"><span class="big first block">{{ p().first }}&ngsp;</span><span class="ital last block pl-[.05em] max-[899px]:-mt-1">{{ p().last }}</span></h1>
-        <div class="max-[899px]:hidden"><p class="note mt-6 max-w-[12ch] text-[2rem] leading-[1.1]">{{ p().tagline }}</p><p class="mt-3 max-w-[26ch] leading-relaxed text-ink/80">{{ p().intro }}</p></div>
+        <h1 appMelt class="stack:text-center name"><span class="big first block">{{ p().first }}&ngsp;</span><span class="ital last block pl-[.05em] stack:-mt-1">{{ p().last }}</span></h1>
+        <div class="stack:hidden"><p class="note mt-6 max-w-[12ch] text-[2rem] flat:mt-2 flat:max-w-[25vw] flat:text-lg leading-[1.1]">{{ p().tagline }}</p><p class="mt-3 max-w-[26ch] leading-relaxed flat:hidden text-ink/80">{{ p().intro }}</p></div>
       </div>
-      <div class="relative z-40 w-[min(290px,24vw)] max-[899px]:w-full max-[899px]:rounded-3xl max-[899px]:bg-white/80 max-[899px]:p-5 max-[899px]:backdrop-blur-md">
-        <p class="label border-b border-deep/30 pb-3 max-[899px]:hidden">N° {{ p().no }} of 05</p>
-        <p class="note text-3xl min-[900px]:mt-4">{{ p().family }}</p>
+      <div class="relative z-40 w-[min(290px,24vw)] flat:w-[min(270px,30vw)] stack:mx-auto stack:w-full stack:max-w-[44rem] stack:rounded-3xl stack:bg-white/80 stack:p-5 stack:backdrop-blur-md">
+        <p class="label border-b border-deep/30 pb-3 stack:hidden flat:hidden">N° {{ p().no }} of 05</p>
+        <p class="note mt-4 text-3xl stack:mt-0 flat:mt-0 flat:text-2xl">{{ p().family }}</p>
         <p class="mt-1 text-ink/80">Eau de Parfum, {{ p().size }}</p>
-        <p class="big my-4 text-5xl max-[899px]:my-2">AED {{ p().price }}</p>
-        <div class="flex items-center gap-2">
+        <p class="big my-4 text-5xl stack:my-2 flat:my-2 flat:text-3xl">AED {{ p().price }}</p>
+        <div class="flex items-center gap-2 flat:flex-wrap">
           <div class="flex items-center rounded-full border border-deep/35 bg-white/60"><button class="grid size-12 place-items-center" aria-label="One less" [disabled]="qty() === 1" (click)="qty.set(qty() - 1)"><svg lucideMinus [size]="16"></svg></button><span class="w-5 text-center font-bold" aria-live="polite">{{ qty() }}</span><button class="grid size-12 place-items-center" aria-label="One more" [disabled]="qty() === 20" (click)="qty.set(qty() + 1)"><svg lucidePlus [size]="16"></svg></button></div>
-          <button class="btn solid flex-1" (click)="cart.add(p(), qty())">Add to bag</button>
+          <button class="btn solid flex-1 flat:min-w-fit" (click)="cart.add(p(), qty())">Add to bag</button>
         </div>
-        <p class="mt-4 text-sm text-ink/75 max-[899px]:hidden">Delivery all over the UAE, or pick it up in Al Nahda or Qusais.</p>
+        <p class="mt-4 text-sm text-ink/75 stack:hidden flat:hidden">Delivery all over the UAE, or pick it up in Al Nahda or Qusais.</p>
       </div>
     </div>
   </section>
 
   <section #story class="relative h-[270vh] bg-white">
-    <div class="sticky top-0 h-screen overflow-hidden">
+    <div class="sticky top-0 h-[100svh] overflow-hidden">
       <p class="sr-only">{{ p().story }}</p>
       @for (l of lines(); track $index; let i = $index) {
-        <p class="line gut absolute top-1/2 w-[38vw] -translate-y-1/2 text-[clamp(2rem,4vw,4.4rem)] leading-[1.04] max-[899px]:inset-x-0 max-[899px]:top-[74%] max-[899px]:w-full max-[899px]:text-center max-[899px]:text-[2.1rem]" [class]="i % 2 ? 'right-0 text-right' : 'left-0'" aria-hidden="true">
+        <p class="line gut absolute top-1/2 w-[38vw] -translate-y-1/2 text-[clamp(2rem,4vw,4.4rem)] leading-[1.04] stack:inset-x-0 stack:top-[74%] stack:w-full stack:text-center stack:text-[clamp(1.9rem,min(8.4vw,5svh),3.6rem)] flat:text-[1.6rem]" [class]="i % 2 ? 'right-0 text-right' : 'left-0'" aria-hidden="true">
           @for (w of l; track $index) { <span class="w mr-[.22em] inline-block opacity-0" [class]="i % 2 ? 'ital' : 'big'">{{ w }}</span> }</p>
       }
     </div>
   </section>
 
   <section #tunnel class="relative h-[320vh]" style="background: linear-gradient(#fff, var(--paper) 30%, var(--paper2))" aria-label="A flight through the notes">
-    <div class="sticky top-0 h-screen overflow-hidden">
+    <div class="sticky top-0 h-[100svh] overflow-hidden">
       <svg class="absolute inset-0 h-full w-full" viewBox="-500 -300 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">@for (k of [0,1,2,3,4,5,6,7,8]; track k) { <circle class="hoop" fill="none" stroke="var(--liquid)" r="10" /> }</svg>
       @for (w of words(); track w.t; let i = $index) {
-        <div class="fly invisible absolute left-1/2 top-1/2 flex items-center gap-4 whitespace-nowrap will-change-transform" [attr.data-x]="w.x" [attr.data-y]="w.y" [attr.data-r]="w.r">@if (img(w.t); as src) { <img [src]="src" alt="" class="h-[clamp(5rem,11vw,11rem)] w-auto"> }<span class="text-[clamp(4rem,9vw,9rem)]" [class]="w.it ? 'ital' : 'big'">{{ w.t }}</span></div>
+        <div class="fly invisible absolute left-1/2 top-1/2 flex items-center gap-4 whitespace-nowrap will-change-transform" [attr.data-x]="w.x" [attr.data-y]="w.y" [attr.data-r]="w.r">@if (img(w.t); as src) { <img [src]="src" alt="" class="h-[clamp(5rem,11vw,11rem)] w-auto stack:h-[clamp(3.4rem,14vw,8rem)] flat:h-16"> }<span class="text-[clamp(4rem,9vw,9rem)] stack:text-[clamp(2.4rem,11vw,6.4rem)] flat:text-5xl" [class]="w.it ? 'ital' : 'big'">{{ w.t }}</span></div>
       }
       <p class="label gut absolute bottom-8 left-0">Into the scent</p><p class="gut absolute bottom-6 right-0 font-serif text-4xl text-deep" aria-hidden="true">{{ pct() }}</p>
     </div>
   </section>
 
   <section #comp class="relative h-[190vh]" style="background: linear-gradient(var(--paper2), var(--paper) 25%, #fff)">
-    <div class="sticky top-0 h-screen overflow-hidden">
-      <app-bowl class="absolute left-1/2 top-[52%] h-[84vh] w-[84vh] -translate-x-1/2 -translate-y-1/2 max-[899px]:top-[34%] max-[899px]:h-[108vw] max-[899px]:w-[108vw]" [stage]="stageNo()" [names]="ringNames()" />
-      <h2 appMelt class="gut absolute left-0 top-[13vh] max-[899px]:hidden"><span class="big block text-[clamp(2.4rem,4.4vw,5rem)]">Three movements,</span><span class="ital block text-[clamp(2.4rem,4.4vw,5rem)]">one scent.</span></h2>
+    <div class="sticky top-0 h-[100svh] overflow-hidden">
+      <app-bowl class="glass absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2" [stage]="stageNo()" [names]="ringNames()" />
+      <h2 appMelt class="gut absolute left-0 top-[13vh] stack:hidden flat:hidden"><span class="big block text-[clamp(2.4rem,4.4vw,5rem)]">Three movements,</span><span class="ital block text-[clamp(2.4rem,4.4vw,5rem)]">one scent.</span></h2>
       @for (g of groups(); track g.t; let i = $index) {
-        <div class="gut absolute w-[27vw] transition-all duration-700 max-[899px]:inset-x-0 max-[899px]:bottom-[12vh] max-[899px]:top-auto max-[899px]:w-full max-[899px]:text-center" [class]="i === 0 ? 'left-0 bottom-[14vh]' : i === 1 ? 'right-0 top-[13vh] text-right' : 'right-0 bottom-[14vh] text-right'" [class.gone]="stageNo() <= i" [class.now]="stageNo() === i + 1" [class.passed]="stageNo() > i + 1">
+        <div class="gut absolute w-[27vw] transition-all duration-700 stack:inset-x-0 stack:bottom-[max(12svh,5rem)] stack:top-auto stack:w-full stack:text-center flat:bottom-auto flat:left-[52%] flat:right-0 flat:top-[16%] flat:w-auto flat:text-left" [class]="i === 0 ? 'left-0 bottom-[14vh]' : i === 1 ? 'right-0 top-[13vh] text-right' : 'right-0 bottom-[14vh] text-right'" [class.gone]="stageNo() <= i" [class.now]="stageNo() === i + 1" [class.passed]="stageNo() > i + 1">
           <h3 class="label border-b border-deep/30 pb-2">{{ g.t }}</h3>
-          <ul class="mt-2">@for (n of g.n; track n.name; let k = $index) { <li [style.--k]="k" class="note flex items-center gap-3 text-[clamp(1.7rem,min(2.8vw,4.8vh),3rem)] leading-[1.2] max-[899px]:justify-center" [class.justify-end]="i > 0">@if (img(n.name); as src) { <img [src]="src" alt="" class="size-[clamp(2.6rem,7vh,4.2rem)] object-contain"> }{{ n.name }}</li> }</ul>
+          <ul class="mt-2">@for (n of g.n; track n.name; let k = $index) { <li [style.--k]="k" class="note flex items-center gap-3 text-[clamp(1.7rem,min(2.8vw,4.8vh),3rem)] leading-[1.2] stack:justify-center flat:justify-start" [class.justify-end]="i > 0">@if (img(n.name); as src) { <img [src]="src" alt="" class="size-[clamp(2.6rem,7vh,4.2rem)] object-contain"> }{{ n.name }}</li> }</ul>
           <p class="mt-2 text-sm text-ink/75">{{ g.when }}</p>
         </div>
       }
-      <div class="absolute bottom-7 left-1/2 w-[min(440px,80vw)] -translate-x-1/2" aria-hidden="true"><div class="label mb-2 flex justify-between"><span>Top</span><span>Heart</span><span>Base</span></div><div class="h-3 overflow-hidden rounded-full border border-deep/40 bg-white"><div class="pipe h-full rounded-full bg-liquid"></div></div></div>
+      <div class="absolute bottom-7 left-1/2 w-[min(440px,80vw)] flat:bottom-3 flat:left-[75%] flat:w-[40vw] -translate-x-1/2" aria-hidden="true"><div class="label mb-2 flex justify-between"><span>Top</span><span>Heart</span><span>Base</span></div><div class="h-3 overflow-hidden rounded-full border border-deep/40 bg-white"><div class="pipe h-full rounded-full bg-liquid"></div></div></div>
     </div>
   </section>
 </div>
 
 <section class="relative bg-white pb-24 pt-28" aria-label="Pictures of the bottle and box">
   <h2 appMelt class="gut"><span class="big text-[clamp(3rem,7vw,7rem)]">Every </span><span class="ital text-[clamp(3rem,7vw,7rem)]">side</span></h2>
-  <ul class="gut mt-8 grid grid-cols-5 gap-4 max-[899px]:grid-cols-2">
-    @for (v of views(); track v.src) { <li class="max-[899px]:last:col-span-2"><div class="grid h-[clamp(230px,29vw,460px)] place-items-center rounded-3xl" style="background: linear-gradient(var(--paper), var(--paper2))"><img [src]="v.src" [alt]="name(p()) + ', ' + v.t.toLowerCase()" loading="lazy" class="h-[84%] max-w-[88%] object-contain"></div><p class="mt-2 text-ink/75">{{ v.t }}</p></li> }
+  <ul class="gut mt-8 grid grid-cols-5 gap-4 flat:gap-2 stack:grid-cols-2">
+    @for (v of views(); track v.src) { <li class="stack:last:col-span-2"><div class="grid h-[clamp(200px,29vw,460px)] grid-rows-[100%] place-items-center stack:h-[clamp(200px,52vw,480px)] rounded-3xl" style="background: linear-gradient(var(--paper), var(--paper2))"><img [src]="v.src" [alt]="name(p()) + ', ' + v.t.toLowerCase()" loading="lazy" class="h-[84%] max-w-[88%] object-contain"></div><p class="mt-2 text-ink/75">{{ v.t }}</p></li> }
   </ul>
 </section>
 
-<section class="relative bg-paper pt-56">
+<section class="relative bg-paper pt-56 flat:pt-36">
   <app-liquid-edge color="#fff" />
   <div class="gut flex flex-wrap items-end justify-between gap-4"><h2 appMelt><span class="big text-[clamp(3.4rem,9vw,9rem)]">Other </span><span class="ital text-[clamp(3.4rem,9vw,9rem)]">scents</span></h2><a routerLink="/perfumes" class="wet mb-4 text-deep">See all five</a></div>
   <app-arc [count]="others().length" label="Other perfumes, use arrow keys" text="Leave a lasting impression  ✦  Eau de Parfum  ✦  Experience your own scent">
