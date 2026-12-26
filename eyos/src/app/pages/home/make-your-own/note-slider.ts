@@ -20,8 +20,8 @@ export interface Scent { name: string; img: string; /** colour it gives the perf
     .row { display: flex; align-items: center; } .arrow { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--deep); border-radius: 50%; } .arrow:hover { background: var(--paper); }
     .view { position: relative; flex: 1; min-width: 0; height: clamp(96px, 16vh, 136px); overflow: hidden; touch-action: pan-y; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent); } .view:active { cursor: grabbing; }
     .it { position: absolute; left: 50%; top: 50%; width: clamp(88px, 14.5vh, 124px); aspect-ratio: 1; margin: calc(clamp(88px, 14.5vh, 124px) / -2); will-change: transform; } .it img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    @media (max-aspect-ratio: 11/10), (max-width: 899px) and (min-height: 501px) { .view { height: clamp(52px, 8.4svh, 110px); } .it { width: clamp(50px, 8svh, 104px); margin: calc(clamp(50px, 8svh, 104px) / -2); } }
-    @media (min-aspect-ratio: 11/10) and (max-height: 500px) { .view { height: clamp(44px, 15svh, 66px); } .it { width: clamp(42px, 14svh, 62px); margin: calc(clamp(42px, 14svh, 62px) / -2); } }`,
+    @media (max-aspect-ratio: 11/10) { .view { height: clamp(52px, 8.4svh, 110px); } .it { width: clamp(50px, 8svh, 104px); margin: calc(clamp(50px, 8svh, 104px) / -2); } }
+    @media (min-aspect-ratio: 11/10) and (max-height: 500px), (min-aspect-ratio: 11/10) and (max-width: 899px) { .view { height: clamp(44px, 15svh, 66px); } .it { width: clamp(42px, 14svh, 62px); margin: calc(clamp(42px, 14svh, 62px) / -2); } }`,
 })
 export class NoteSlider {
   items = input.required<Scent[]>(); label = input.required<string>(); index = model.required<number>();

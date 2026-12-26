@@ -49,7 +49,7 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
 
       <div class="lab-pick">
         @for (r of rows; track r.t; let i = $index) { <app-note-slider class="mb-4 stack:mb-1 flat:mb-0" [items]="r.n" [label]="r.t" [index]="sel()[i]" (indexChange)="choose(i, $event)" (touched)="auto = false" /> }
-        <p class="note text-xl leading-snug stack:hidden flat:hidden" aria-live="polite">{{ recipe() }}</p>
+        <p class="note text-xl leading-snug stack:hidden flat:hidden [@media(max-height:660px)]:hidden" aria-live="polite">{{ recipe() }}</p>
         <div class="mt-4 flex flex-wrap gap-2 stack:mt-2 flat:mt-1 flat:flex-nowrap"><a class="btn solid" [href]="'tel:' + shop.tel"><svg lucidePhone [size]="17"></svg> Ask the shop</a><button class="btn" (click)="copy()"><svg lucideCopy [size]="17"></svg> Copy</button></div>
       </div>
     </div>
@@ -61,7 +61,7 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
     /* the drawing has no frame: its edges fade into the page */
     .reel canvas { width: 100%; height: 100%; display: block; -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 92%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 6% 92%, transparent); mask-composite: intersect; }
     .lab-pick { padding-right: 1rem; }
-    @media (max-aspect-ratio: 11/10), (max-width: 899px) and (min-height: 501px) {
+    @media (max-aspect-ratio: 11/10) {
       .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; padding-block: 5rem .9rem; }
       .stage { min-height: 0; height: 100%; justify-content: center; gap: .8rem; } .reel { height: 100%; } .lab-pick { padding: 0; min-width: 0; }
     }
@@ -71,8 +71,8 @@ const LEVEL = [[60, 0.79], [61, 0.757], [64, 0.735], [67, 0.715], [71, 0.7]];
       .lab-text { grid-area: text; align-self: center; } .lab-text h2 span { display: block; } .stage { grid-area: film; } .lab-pick { grid-area: pick; }
     }
     @media (max-width: 374px) { .lab-pick .btn { padding-inline: 1.05rem; } }
-    /* a phone held sideways */
-    @media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+    /* a phone held sideways, or a small landscape window */
+    @media (min-aspect-ratio: 11/10) and (max-height: 500px), (min-aspect-ratio: 11/10) and (max-width: 899px) {
       .lab { grid-template-columns: 1fr auto minmax(230px, 1.25fr); gap: 2vw; padding-block: .5rem; } .reel { height: min(90svh, 46vw); } .lab-pick { padding: 0; min-width: 0; }
       .lab-pick .btn { min-height: 44px; padding-inline: .85rem; font-size: .82rem; }
     }`,

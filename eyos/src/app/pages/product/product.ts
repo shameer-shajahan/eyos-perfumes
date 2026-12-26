@@ -59,7 +59,7 @@ export class Product {
     const out = ease(clamp(-h.top / (H * 0.75))), st = prog(this.story()), tu = prog(this.tunnel()), co = prog(this.comp());
     const tIn = ease(tu.in), cIn = ease(co.in), small = STACK.matches, f = this.frameEl().nativeElement;
     // measured, so the bottle always fits: the room above the name (portrait), and the round glass in the composition
-    const box = f.parentElement!, S = box.clientHeight, g = this.root.querySelector<HTMLElement>('.glass')!, room = small ? this.hero().nativeElement.querySelector('h1')!.getBoundingClientRect().top - h.top - 98 : 0;
+    const box = f.parentElement!, S = box.clientHeight, g = this.root.querySelector<HTMLElement>('.glass')!, room = small ? Math.max(110, this.hero().nativeElement.querySelector('h1')!.getBoundingClientRect().top - h.top - 98) : 0;
     // tall print -> drifts beside the story -> small card in the tunnel -> round, inside the ring of notes
     const step = (hero: number, story: number, tun: number, comp: number) => mix(mix(mix(hero, story, out), tun, tIn), comp, cIn);
     const hh = step(small ? Math.min(S * 0.42, room) : Math.min(S * (FLAT.matches ? 0.74 : 0.66), W * 0.48), small ? S * 0.4 : Math.min(S * 0.6, W * 0.42), small ? S * 0.3 : Math.min(S * 0.48, W * 0.36), g.offsetHeight * 0.667);
