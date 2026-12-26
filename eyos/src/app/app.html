@@ -1,0 +1,56 @@
+<a href="#main" class="fixed left-4 top-0 z-[100] -translate-y-full rounded-b-lg bg-brand px-4 py-3 text-white focus:translate-y-0">Skip to content</a>
+
+<header class="gut fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto] items-start pt-5 transition-transform duration-500" [class.-translate-y-full]="hidden()" [class.invisible]="!ready()">
+  <a routerLink="/" class="justify-self-start text-deep" aria-label="EYOS Perfumes, home"><app-wordmark [sub]="true" class="w-[118px] text-[13px]" /></a>
+  <div class="flex justify-end gap-2">
+    <span class="max-[620px]:hidden"><a routerLink="/perfumes" class="btn">Perfumes</a></span>
+    <button class="btn max-[420px]:!px-4" (click)="toggleMenu()" [attr.aria-expanded]="menu()">Menu</button>
+    <div class="relative"><button class="btn solid icon" (click)="cart.open$.next(true)" [attr.aria-label]="'Open bag, ' + (cart.count$ | async) + ' items'">
+      <svg lucideShoppingBag [size]="19"></svg></button>
+      <span aria-hidden="true" class="pointer-events-none absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] text-white">{{ cart.count$ | async }}</span></div>
+  </div>
+</header>
+
+<main id="main">@if (ready()) { <router-outlet /> }</main>
+@if (!ready()) { <div class="fixed inset-0 z-40 grid place-items-center bg-paper text-deep"><app-wordmark [sub]="true" class="w-44 text-[19px]" /></div> }
+
+<!-- how far you have scrolled, as a vial filling up -->
+<div class="pointer-events-none fixed right-3 top-1/2 z-40 hidden h-40 w-2.5 -translate-y-1/2 overflow-hidden rounded-full border border-deep/50 bg-white/40 lg:block" aria-hidden="true"><div #fill class="absolute inset-x-[-4px] inset-y-0 bg-liquid" style="transform: translateY(100%)"></div></div>
+
+@if (menu()) {
+  <div class="gut fixed inset-0 z-[60] grid content-between overflow-y-auto bg-deep pb-8 pt-6 text-white" role="dialog" aria-modal="true" aria-label="Menu" cdkTrapFocus cdkTrapFocusAutoCapture data-lenis-prevent>
+    <div class="flex items-center justify-between"><app-wordmark class="w-[118px]" /><button class="btn light" (click)="toggleMenu()">Close <svg lucideX [size]="18"></svg></button></div>
+    <nav class="my-10 flex flex-col items-start" aria-label="Main">
+      <a routerLink="/perfumes" class="mb-4 border-b border-white/40 pb-1 text-lg font-bold">All perfumes</a>
+      @for (p of perfumes; track p.slug) {
+        <a [routerLink]="['/perfume', p.slug]" class="group flex items-baseline gap-4 py-1 text-[clamp(2.2rem,8.4vh,5.6rem)] leading-none transition-transform duration-500 hover:translate-x-6">
+          <span class="font-display uppercase">{{ p.first }}</span><span class="note !font-semibold" [style.color]="'color-mix(in srgb,' + p.liquid + ' 45%, white)'">{{ p.last }}</span></a>
+      }
+    </nav>
+    <div class="flex flex-wrap gap-x-12 gap-y-4">@for (s of shops; track s.tel) { <a [href]="'tel:' + s.tel">{{ s.name }}, {{ s.city }}<br><strong>{{ s.phone }}</strong></a> }</div>
+  </div>
+}
+
+<!-- bag -->
+<div class="fixed inset-0 z-[65] bg-ink/35 transition-opacity duration-500" [class.pointer-events-none]="!cartOpen()" [class.opacity-0]="!cartOpen()" (click)="cart.open$.next(false)"></div>
+<aside class="fixed inset-y-0 right-0 z-[66] flex w-[min(440px,100vw)] flex-col bg-white transition-[translate,visibility] duration-700 [transition-timing-function:cubic-bezier(.2,.9,.25,1)]" [class.translate-x-[115%]]="!cartOpen()" [class.invisible]="!cartOpen()" role="dialog" aria-modal="true" aria-label="Your bag" data-lenis-prevent>
+  <svg class="bag-wave absolute right-full top-0 h-full w-12 max-sm:hidden" viewBox="0 0 48 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M49 0C10 60 0 140 22 230S50 380 18 480 2 660 30 740 34 900 49 1000Z" /></svg>
+  @if (cart.view$ | async; as v) {
+    <ng-container>
+      <div class="flex items-center justify-between px-6 pb-4 pt-6" [cdkTrapFocus]="cartOpen()"><h2 class="big text-4xl">Your <span class="ital normal-case">bag</span></h2><button class="btn icon" aria-label="Close bag" (click)="cart.open$.next(false)"><svg lucideX [size]="18"></svg></button></div>
+      <ul class="flex-1 overflow-y-auto px-6">
+        @for (i of v.items; track i.perfume.slug) {
+          <li class="flex gap-4 border-b border-ink/10 py-4">
+            <a [routerLink]="['/perfume', i.perfume.slug]" class="w-24 shrink-0 overflow-hidden rounded-xl"><img [src]="bottle(i.perfume)" [alt]="i.perfume.alt" class="h-28 w-full object-contain p-2" [style.background]="i.perfume.paper"></a>
+            <div class="flex flex-1 flex-col justify-between"><div class="flex justify-between gap-2"><div><p class="note text-2xl">{{ name(i.perfume) }}</p><p class="text-sm text-ink/70">{{ i.perfume.size }}</p></div><p class="font-bold">AED {{ i.perfume.price * i.qty }}</p></div>
+              <div class="flex items-center gap-1"><button class="grid size-10 place-items-center rounded-full border border-ink/20" [attr.aria-label]="'One less ' + name(i.perfume)" (click)="cart.set(i.perfume.slug, i.qty - 1)"><svg lucideMinus [size]="16"></svg></button><span class="w-8 text-center font-bold">{{ i.qty }}</span><button class="grid size-10 place-items-center rounded-full border border-ink/20" [attr.aria-label]="'One more ' + name(i.perfume)" (click)="cart.set(i.perfume.slug, i.qty + 1)"><svg lucidePlus [size]="16"></svg></button></div></div>
+          </li>
+        } @empty { <li class="py-16 text-center"><p class="note text-3xl">Nothing in here yet.</p><p class="mt-2 text-ink/70">Spray a few scents and pick the one that stays with you.</p></li> }
+      </ul>
+      @if (v.count) { <div class="border-t border-ink/10 p-6"><p class="mb-4 flex justify-between text-lg"><span>Total</span><strong>AED {{ v.total }}</strong></p><a routerLink="/checkout" class="btn solid w-full">Checkout</a></div> }
+    </ng-container>
+  }
+</aside>
+
+<canvas #mist class="pointer-events-none fixed inset-0 z-[30] h-full w-full" aria-hidden="true"></canvas>
+<canvas #liquid class="pointer-events-none fixed inset-0 z-[90] h-full w-full" aria-hidden="true"></canvas>

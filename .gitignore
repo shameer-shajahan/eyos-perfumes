@@ -1,0 +1,27 @@
+# Credentials: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*credentials*.json
+*service-account*.json
+*client_secret*.json
+secrets/
+.npmrc
+.netrc
+.claude/settings.local.json
+
+# Source pictures and video: kept on this computer only
+/originals/
+
+# Generated
+node_modules/
+dist/
+.angular/
+eyos/gemini-out/
+*.log
+.DS_Store

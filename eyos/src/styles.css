@@ -1,0 +1,62 @@
+@import "@fontsource/anton";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/manrope";
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper2);
+  --color-deep: var(--deep);
+  --color-accent: var(--accent);
+  --color-liquid: var(--liquid);
+  --color-ink: #2a1310;
+  --color-gold: #d9a95a;
+  --color-brand: #3b1812;
+}
+
+:root {
+  --paper: #dbe7ee; --paper2: #a9c8dc; --deep: #0b2b4d; --accent: #0d6fc0; --liquid: #0a63ad;
+  --gut: clamp(1.25rem, 3vw, 3rem);
+}
+html { color-scheme: light; background: var(--paper);
+  --mat-sys-primary: var(--deep); --mat-sys-on-surface: #2a1310; --mat-sys-on-surface-variant: #5c4640; --mat-sys-outline: #8d7a72;
+  --mat-sys-surface: #fff; --mat-sys-body-large-font: "Manrope Variable"; --mat-sys-body-small-font: "Manrope Variable"; --mat-sys-label-large-font: "Manrope Variable"; --mat-sys-body-medium-font: "Manrope Variable";
+  --mat-sys-inverse-surface: #3b1812; --mat-sys-inverse-on-surface: #fbeedd; --mat-sys-inverse-primary: #f0c987; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--liquid); color: #fff; }
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 4px; border-radius: 6px; }
+button { cursor: pointer; }
+.gut { padding-inline: var(--gut); }
+
+/* type */
+.big { font-family: var(--font-display); text-transform: uppercase; line-height: .92; letter-spacing: -.012em; color: var(--deep); font-weight: 400; }
+.ital { font-family: var(--font-serif); font-style: italic; font-weight: 640; line-height: .92; letter-spacing: -.035em; color: var(--accent); font-variation-settings: "SOFT" 40, "WONK" 1; }
+.label { font-size: .82rem; font-weight: 700; color: var(--deep); }
+.note { font-family: var(--font-serif); font-style: italic; font-weight: 420; letter-spacing: -.015em; }
+
+/* a button that fills with perfume */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: 0 1.5rem; border-radius: 99px; font-weight: 700; font-size: .92rem; color: var(--deep); border: 1.5px solid color-mix(in srgb, var(--deep) 38%, transparent); background: color-mix(in srgb, #fff 88%, transparent); transition: color .35s, border-color .35s, transform .15s; white-space: nowrap; }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 100%; width: max(130%, 13rem); aspect-ratio: 1; border-radius: 41% 44% 39% 46%; background: linear-gradient(var(--liquid), var(--deep) 70%); transform: translate(-50%, 6%) rotate(0); transition: transform .85s cubic-bezier(.22,.8,.28,1); }
+.btn:active { transform: scale(.96); }
+.btn.solid { background: var(--deep); color: #fff; border-color: transparent; }
+.btn.solid::before { background: linear-gradient(color-mix(in srgb, var(--liquid) 80%, #fff), var(--liquid) 40%); }
+.btn.light { color: #fff; border-color: rgb(255 255 255 / .45); background: transparent; }
+.btn.icon { width: 48px; padding: 0; }
+@media (hover: hover) { .btn:hover { color: #fff; border-color: transparent; } .btn:hover::before { transform: translate(-50%, -72%) rotate(130deg); } }
+.btn:disabled { opacity: .45; pointer-events: none; }
+
+/* links with a wet underline */
+.wet { position: relative; padding-block: .6rem; font-weight: 700; }
+.wet::after { content: ""; position: absolute; left: 0; right: 0; bottom: .35rem; height: 3px; border-radius: 3px 3px 9px 9px; background: var(--liquid); transform: scaleX(.18); transform-origin: left; transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+.wet:hover::after { transform: scaleX(1); }
+
+/* the liquid tube on the right shows how far you have scrolled, so the browser's own bar is hidden */
+html { scrollbar-width: none; } html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

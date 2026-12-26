@@ -1,0 +1,33 @@
+<section class="gut min-h-screen bg-gradient-to-b from-paper to-white pb-24 pt-32">
+  @if (cart.view$ | async; as v) {
+    @if (!v.count) {
+      <div class="grid min-h-[60vh] content-center justify-items-center text-center"><h1><span class="big text-[clamp(3.4rem,10vw,10rem)]">Empty </span><span class="ital text-[clamp(3.4rem,10vw,10rem)]">bag</span></h1><p class="note mt-4 text-2xl">Pick a scent and come back.</p><a routerLink="/perfumes" class="btn solid mt-8">See the perfumes</a></div>
+    } @else if (done()) {
+      <div class="mx-auto max-w-2xl"><h1><span class="big block text-[clamp(3.2rem,8vw,7rem)]">One call</span><span class="ital block text-[clamp(3.2rem,8vw,7rem)]">to finish.</span></h1>
+        <p class="mt-6 text-lg leading-relaxed">Your order is written out below but has not been sent yet. Call the shop to confirm it and arrange payment.</p>
+        <pre class="mt-6 whitespace-pre-wrap rounded-2xl bg-white p-6 font-sans leading-relaxed shadow-lg shadow-deep/10">{{ summary() }}</pre>
+        <div class="mt-6 flex flex-wrap gap-3"><a class="btn solid" [href]="'tel:' + shop().tel"><svg lucidePhone [size]="17"></svg> Call {{ shop().name }}</a><button class="btn" (click)="copy()"><svg lucideCopy [size]="17"></svg> Copy order</button><button class="btn" (click)="done.set(false)">Edit details</button></div></div>
+    } @else {
+      <h1><span class="big text-[clamp(3.4rem,9vw,9rem)]">Check</span><span class="ital text-[clamp(3.4rem,9vw,9rem)]">out</span></h1>
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <form [formGroup]="form" (ngSubmit)="submit()" class="grid content-start gap-3 sm:grid-cols-2" novalidate>
+          <mat-form-field appearance="outline"><mat-label>Full name</mat-label><input matInput formControlName="name" autocomplete="name"><mat-error>Enter your name.</mat-error></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>UAE mobile</mat-label><input matInput type="tel" formControlName="phone" autocomplete="tel" placeholder="050 123 4567"><mat-error>Enter a UAE mobile, like 050 123 4567.</mat-error></mat-form-field>
+          <mat-radio-group formControlName="method" class="mb-3 flex flex-wrap gap-4 sm:col-span-2" aria-label="How do you want it?"><mat-radio-button value="delivery">Deliver to me</mat-radio-button><mat-radio-button value="pickup">Pick up in a shop</mat-radio-button></mat-radio-group>
+          @if (method() === 'delivery') {
+            <mat-form-field appearance="outline"><mat-label>Emirate</mat-label><mat-select formControlName="emirate">@for (e of emirates; track e) { <mat-option [value]="e">{{ e }}</mat-option> }</mat-select></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Address</mat-label><input matInput formControlName="address" autocomplete="street-address"><mat-error>Enter your building and street.</mat-error></mat-form-field>
+          } @else {
+            <mat-form-field appearance="outline" class="sm:col-span-2"><mat-label>Shop</mat-label><mat-select formControlName="shop">@for (s of shops; track s.tel) { <mat-option [value]="s.name">{{ s.name }}, {{ s.city }}</mat-option> }</mat-select></mat-form-field>
+          }
+          <mat-form-field appearance="outline" class="sm:col-span-2"><mat-label>Note (optional)</mat-label><textarea matInput rows="3" formControlName="note"></textarea><mat-error>Keep it under 300 characters.</mat-error></mat-form-field>
+          <button class="btn solid sm:col-span-2" type="submit">Review order, AED {{ v.total }}</button>
+        </form>
+        <aside class="h-fit rounded-3xl bg-white p-6 shadow-lg shadow-deep/10"><h2 class="note text-3xl">Your bag</h2>
+          @for (i of v.items; track i.perfume.slug) { <div class="flex items-center gap-4 border-b border-ink/10 py-3"><img [src]="bottle(i.perfume)" alt="" class="h-20 w-16 rounded-lg object-contain p-1.5" [style.background]="i.perfume.paper"><p class="flex-1"><span class="font-serif text-xl">{{ name(i.perfume) }}</span><br><span class="text-sm text-ink/70">{{ i.qty }} x {{ i.perfume.size }}</span></p><strong>AED {{ i.qty * i.perfume.price }}</strong></div> }
+          <p class="flex justify-between pt-4 text-xl"><span>Total</span><strong>AED {{ v.total }}</strong></p></aside>
+      </div>
+    }
+  }
+</section>
+<app-footer />

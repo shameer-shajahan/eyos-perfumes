@@ -1,0 +1,92 @@
+<!-- the bottle and its ingredients live here: they leave the banner with you and lock into the next section -->
+<div #trav class="trav" aria-hidden="true">
+  @for (n of floats(); track n.key; let k = $index) { <img class="ing" [src]="n.src" alt="" draggable="false"> }
+  <div #hold class="hold"><div #swap class="flex h-full shrink-0"><app-bottle class="h-full" [p]="shown()" [eager]="true" /></div></div>
+</div>
+
+<section #hero class="hero" aria-roledescription="carousel" aria-label="Our perfumes" (pointerdown)="down($event)">
+  <svg #seal class="seal" viewBox="0 0 1000 1000" aria-hidden="true">
+    <path fill="var(--deep)" d="M500 0Q560 150 691 38 685 200 854 146 785 292 962 309 838 413 1000 500 838 587 962 691 785 708 854 854 685 800 691 962 560 850 500 1000 440 850 309 962 315 800 146 854 215 708 38 691 162 587 0 500 162 413 38 309 215 292 146 146 315 200 309 38 440 150 500 0Z" />
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".42" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient></defs><circle cx="500" cy="500" r="330" fill="url(#glow)" />
+    <circle cx="500" cy="500" r="256" fill="none" stroke="#d9a95a" stroke-dasharray="2 9" />
+    <path id="r1" d="M500 220a280 280 0 1 1-.01 0" fill="none" />
+    <text class="font-serif" font-size="44" fill="#e2b56a" font-weight="500"><textPath href="#r1" textLength="1745">EXPERIENCE YOUR OWN SCENT · LEAVE A LASTING IMPRESSION ·</textPath></text>
+  </svg>
+  <div #slot class="slot"></div>
+
+  <div #copy class="gut copy" [attr.aria-live]="playing() ? 'off' : 'polite'">
+    <div class="panel">
+      <h1 class="melt max-[899px]:flex max-[899px]:items-baseline max-[899px]:gap-3"><span class="big first block">{{ p().first }}&ngsp;</span><span class="ital last block pl-[.06em]">{{ p().last }}</span></h1>
+      <p class="note melt mt-5 max-w-[15ch] text-[clamp(1.35rem,2vw,2rem)] leading-[1.12] max-[899px]:mt-2 max-[899px]:max-w-none">{{ p().tagline }}</p>
+      <p class="melt mt-3 max-w-[30ch] leading-relaxed text-ink/80 max-[899px]:mt-1 max-[899px]:max-w-none max-[899px]:text-sm">{{ p().intro }}</p>
+      <div class="melt mt-6 flex flex-wrap items-center gap-2 max-[899px]:mt-4"><button class="btn solid" (click)="cart.add(p())">Add to bag, AED {{ p().price }}</button><a class="btn" [routerLink]="['/perfume', p().slug]">Details</a></div>
+    </div>
+    <dl class="text-right max-[899px]:hidden">
+      @for (g of groups(); track g.t) {
+        <div class="melt mb-6 last:mb-0"><dt class="label ml-auto w-[min(15rem,18vw)] border-b border-deep/35 pb-2">{{ g.t }} notes</dt>
+        @for (n of g.n; track n.name) { <dd class="note text-[clamp(1.3rem,min(1.8vw,3.3vh),1.95rem)] leading-[1.24]">{{ n.name }}</dd> }</div>
+      }
+    </dl>
+  </div>
+
+  <div class="nav">
+    <button aria-label="Previous perfume" (click)="go(-1)"><svg lucideArrowLeft [size]="19"></svg></button>
+    @for (q of perfumes; track q.slug; let k = $index) { <button class="dot" (click)="to(k)" [attr.aria-label]="'Show ' + name(q)" [attr.aria-current]="k === want()"><span [style.width.px]="k === want() ? 34 : 12" [style.background]="q.liquid"></span></button> }
+    <button aria-label="Next perfume" (click)="go(1)"><svg lucideArrowRight [size]="19"></svg></button>
+    <button class="max-[420px]:hidden" [attr.aria-label]="playing() ? 'Pause the slides' : 'Play the slides'" (click)="playing.set(!playing())">@if (playing()) { <svg lucidePause [size]="16"></svg> } @else { <svg lucidePlay [size]="16"></svg> }</button>
+  </div>
+  <button class="tap" (click)="press()" aria-label="Spray the bottle"></button>
+</section>
+
+<section #comp class="comp" aria-label="What is inside">
+  <div class="sticky top-0 h-[100svh] overflow-hidden">
+    <app-bowl class="orbit" [stage]="stage()" [names]="ringNames()" />
+    <div #dock class="dock-b"></div>
+    <h2 appMelt class="gut absolute left-0 top-[13vh] max-[899px]:top-[88px]"><span class="big block text-[clamp(2.2rem,4.4vw,5rem)] max-[899px]:inline">Three movements, </span><span class="ital block text-[clamp(2.2rem,4.4vw,5rem)] max-[899px]:inline">one scent.</span></h2>
+    <div class="groups gut">
+      @for (g of groups(); track g.t; let i = $index) {
+        <div class="group g{{ i }}" [class.dim]="stage() <= i" [class.now]="stage() === i + 1">
+          <h3 class="label border-b border-deep/30 pb-2">{{ g.t }} notes</h3>
+          <ul class="mt-2">@for (n of g.n; track n.name; let k = $index) { <li class="note" [style.--k]="k"><span>{{ n.name }}</span><i class="dock" [attr.data-n]="n.name" [class.none]="!img(n.name)"></i></li> }</ul>
+          <p class="mt-2 text-sm text-ink/75 max-[899px]:hidden">{{ g.when }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="relative bg-white pt-28" id="collection">
+  <div class="gut flex flex-wrap items-end justify-between gap-4"><h2 appMelt><span class="big text-[clamp(3.6rem,9vw,9rem)]">Five </span><span class="ital text-[clamp(3.6rem,9vw,9rem)]">bottles</span></h2><a routerLink="/perfumes" class="btn mb-4">Open the catalogue <svg lucideArrowRight [size]="17"></svg></a></div>
+  <app-arc [count]="perfumes.length" label="Perfume collection, use arrow keys" text="Leave a lasting impression  ✦  Eau de Parfum  ✦  Experience your own scent">
+    <ng-template let-k><app-scent-card [p]="perfumes[k]" /></ng-template>
+  </app-arc>
+</section>
+
+<section #fillBox class="relative h-[180vh] bg-white" aria-label="Experience Your Own Scent">
+  <div class="gut sticky top-0 grid h-screen content-center gap-[6vh] overflow-hidden">
+    <svg viewBox="0 -4 406 90" class="w-full overflow-visible" role="img" aria-label="EYOS">
+      <defs><clipPath id="eyosClip">@for (d of paths; track $index) { <path [attr.d]="d" clip-rule="evenodd" /> }</clipPath><linearGradient id="eyosG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--liquid)" /><stop offset="1" stop-color="var(--deep)" /></linearGradient></defs>
+      <g clip-path="url(#eyosClip)"><rect width="406" height="90" fill="var(--paper)" /><path #wave2 fill="var(--liquid)" opacity=".4" /><path #wave fill="url(#eyosG)" /></g>
+      @for (d of paths; track $index) { <path [attr.d]="d" fill="none" stroke="var(--deep)" stroke-width=".7" /> }
+    </svg>
+    <p class="flex flex-wrap justify-between gap-x-3 text-[clamp(1.2rem,6vw,6rem)]">@for (w of acro; track w; let k = $index) { <span class="note transition-all duration-700" [class.opacity-25]="lit() <= k" [class.translate-y-3]="lit() <= k" [style.color]="lit() > k ? 'var(--accent)' : 'var(--deep)'">{{ w }}</span> }</p>
+  </div>
+</section>
+
+<app-mix-lab />
+
+<section class="gut relative overflow-hidden bg-paper pb-16 pt-56" id="contact">
+  <app-liquid-edge color="#fff" />
+  <h2 appMelt class="text-center"><span class="big text-[clamp(3.6rem,10vw,10rem)]">Come </span><span class="ital text-[clamp(3.6rem,10vw,10rem)]">smell it</span></h2>
+  <div class="mt-10 grid items-end gap-8 lg:grid-cols-[1fr_auto_1fr]">
+    @for (s of shops; track s.tel; let k = $index) {
+      <address class="not-italic" [class.lg:order-3]="k === 1" [class.lg:text-right]="k === 1">
+        <h3 class="note text-5xl text-deep">{{ s.name }}</h3><p class="mt-1 text-lg">{{ s.city }}</p>
+        <div class="mt-5 flex flex-wrap gap-2" [class.lg:justify-end]="k === 1"><a class="btn solid" [href]="'tel:' + s.tel"><svg lucidePhone [size]="17"></svg> {{ s.phone }}</a><button class="btn icon" [attr.aria-label]="'Copy ' + s.phone" (click)="copyTel(s.phone)"><svg lucideCopy [size]="17"></svg></button></div>
+      </address>
+    }
+    <div class="flex items-end justify-center gap-[1.2vw] max-lg:order-first lg:order-2">@for (q of perfumes; track q.slug) { <a [routerLink]="['/perfume', q.slug]" class="block transition-transform duration-700 hover:-translate-y-3"><img [src]="bottle(q)" [alt]="q.alt" class="h-[min(38vh,27vw)] lg:h-[min(38vh,17vw)] w-auto" loading="lazy"></a> }</div>
+  </div>
+  <p class="mt-12 text-center"><a [href]="ig" target="_blank" rel="noopener" class="wet text-deep">See more on Instagram</a></p>
+</section>
+<app-footer />
